@@ -4,15 +4,22 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class CourseRegistrationCli {
+    private static final Logger LOG = Logger.getLogger(CourseRegistrationCli.class.getName());
+
     private CourseRegistrationCli() {}
 
     public static void main(String[] args) {
         var registration = new CourseRegistration(2, Map.of(
                 "ava", true, "ben", true, "chen", true, "divya", true, "eli", false));
         try (var input = new Scanner(System.in)) {
+            LOG.info("action=session result=STARTED");
             run(input, System.out, registration);
+        } finally {
+            LOG.info("action=session result=ENDED");
         }
     }
 
@@ -91,6 +98,7 @@ public final class CourseRegistrationCli {
                         try {
                             report.show(registration.status(), output);
                         } catch (IOException e) {
+                            LOG.log(Level.WARNING, "action=report result=WRITE_FAILED", e);
                             output.println("Could not write report: " + e.getMessage());
                         }
                     }
@@ -102,6 +110,7 @@ public final class CourseRegistrationCli {
                 }
             }
         } catch (IOException e) {
+            LOG.log(Level.WARNING, "action=report result=CLEANUP_FAILED", e);
             output.println("Could not remove the session report: " + e.getMessage());
         }
     }

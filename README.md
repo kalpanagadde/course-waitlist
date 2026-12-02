@@ -33,6 +33,16 @@ quit
 
 Eli receives `PREREQUISITE_REQUIRED`. Chen's second request returns `ALREADY_WAITLISTED`. When Ava drops, Chen is removed from the queue and Divya is promoted. The second drop returns `NOT_ENROLLED`. The final snapshot shows `[ben, divya]` enrolled, an empty waitlist, and `0 / 2` seats available.
 
+## Logging
+
+The application uses Java's built-in logging. By default, timestamped INFO records appear on standard error in the IntelliJ Run console or terminal. Registration records identify the action and result. Drops also report the promoted learner, available seats, and queue size. An ineligible learner removed during promotion gets a separate record. Report I/O and browser-launch failures use WARNING and include the exception.
+
+To save the logs while keeping the interactive prompts in the terminal, run this PowerShell command from the project root after building:
+
+```powershell
+java -jar build/libs/course-waitlist-1.0.0.jar 2> build/session.log
+```
+
 ## Implemented features
 
 | Feature | What it does |
