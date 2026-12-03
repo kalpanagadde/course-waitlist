@@ -27,6 +27,3 @@ Codex ran `java -jar build/libs/course-waitlist-1.0.0.jar` with the README's inp
 | Invalid requests and repeated drops | `invalidUnknownAndRepeatedDropRequestsDoNotChangeState` and the CLI invalid-input check |
 | Focused automated coverage | 10 JUnit tests, including `concurrentRequestsForTheLastSeatPreserveCapacityAndUniqueness` |
 
-## Independent review
-
-The checks above were run by Codex. Candidate review is pending.
