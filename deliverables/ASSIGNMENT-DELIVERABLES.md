@@ -1,10 +1,5 @@
 # Assignment deliverables review
 
-**Assessment:** Focused AI-Assisted Engineering Assessment: Course Waitlist  
-**Reviewed:** 2 December 2026, local working tree based on commit `c0507f6`.
-
-**Verdict:** Four of the five listed deliverables are present. The AI prompt and use record is partial. The core functional criteria have implementation and test evidence. The main submission gap is evidence of the candidate’s own review of AI-assisted engineering work.
-
 ## Required deliverables
 
 | What the assignment asks for | Status | Evidence and gaps |
